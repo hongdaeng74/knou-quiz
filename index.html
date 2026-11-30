@@ -658,7 +658,8 @@ function cardHTML(q,L){
     if(sel===undefined){ tag='nt'; mk='미응답 · 정답 '+CIR[q.a]; }
     else if(sel===q.a){ tag='ok'; mk='정답 · '+CIR[q.a]; }
     else { tag='no'; mk='오답 · 정답 '+CIR[q.a]+' (내 답 '+CIR[sel]+')'; }
-    h+='<div class="fb"><span class="tag '+tag+'">'+mk+'</span><br>'+nl(q.e)+'</div>';
+    var body=String(q.e).replace(/^정답\s*[①②③④]\s*/,'');
+    h+='<div class="fb"><span class="tag '+tag+'">'+mk+'</span><br>'+nl(body)+'</div>';
   }
   h+='</div>';
   return h;
